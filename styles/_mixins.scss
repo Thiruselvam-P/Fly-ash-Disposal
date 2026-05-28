@@ -1,0 +1,126 @@
+// Responsive Mixins & Visual Utilities
+
+// Breakpoints
+$mobile: 576px;
+$tablet: 768px;
+$laptop: 1024px;
+$desktop: 1200px;
+$ultra-wide: 1400px;
+
+@mixin respond-to($breakpoint) {
+  @if $breakpoint == mobile {
+    @media (max-width: #{$mobile - 1}) { @content; }
+  }
+  @else if $breakpoint == tablet {
+    @media (max-width: #{$tablet - 1}) { @content; }
+  }
+  @else if $breakpoint == laptop {
+    @media (max-width: #{$laptop - 1}) { @content; }
+  }
+  @else if $breakpoint == desktop {
+    @media (max-width: #{$desktop - 1}) { @content; }
+  }
+  @else if $breakpoint == ultra-wide {
+    @media (min-width: #{$ultra-wide}) { @content; }
+  }
+}
+
+// Flex Center shortcut
+@mixin flex-center {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+// Custom Scrollbar styling
+@mixin custom-scrollbar {
+  &::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  &::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  &::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 10px;
+    &:hover {
+      background: rgba(255, 255, 255, 0.2);
+    }
+  }
+}
+
+// Glow effect on hover
+@mixin glow-hover($color: $accent) {
+  position: relative;
+  overflow: hidden;
+  
+  &::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 120%;
+    height: 120%;
+    background: radial-gradient(circle, rgba($color, 0.2) 0%, transparent 70%);
+    transform: translate(-50%, -50%) scale(0);
+    transition: transform 0.5s ease;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  &:hover::after {
+    transform: translate(-50%, -50%) scale(1);
+  }
+}
+
+// Glassmorphism Card mixin
+@mixin glass-card($bg: $glass-bg) {
+  background: $bg;
+  backdrop-filter: blur($blur-intensity);
+  -webkit-backdrop-filter: blur($blur-intensity);
+  border: 1px solid $glass-border;
+  border-radius: $border-radius-md;
+  box-shadow: $glass-shadow;
+  transition: $transition-spring;
+
+  &:hover {
+    border-color: rgba(255, 255, 255, 0.15);
+    box-shadow: 0 12px 40px 0 rgba(0, 0, 0, 0.5), 0 0 15px rgba($accent, 0.1);
+  }
+}
+
+// Input styling mixin
+@mixin glass-input {
+  width: 100%;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid $glass-border;
+  border-radius: $border-radius-sm;
+  padding: 0.8rem 1rem;
+  color: $text-main;
+  font-family: $font-sans;
+  font-size: 0.95rem;
+  transition: $transition-smooth;
+  outline: none;
+
+  &::placeholder {
+    color: rgba($text-muted, 0.5);
+  }
+
+  &:hover {
+    background: rgba(255, 255, 255, 0.05);
+    border-color: rgba(255, 255, 255, 0.15);
+  }
+
+  &:focus {
+    background: rgba(15, 23, 42, 0.8);
+    border-color: $primary-light;
+    box-shadow: 0 0 0 3px rgba($primary, 0.25);
+  }
+
+  &:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    background: rgba(255, 255, 255, 0.01);
+  }
+}

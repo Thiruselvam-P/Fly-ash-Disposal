@@ -1,0 +1,103 @@
+// Modern Light Glassmorphic Helper Utilities
+@import 'variables';
+@import 'mixins';
+
+.glass-panel {
+  @include glass-card;
+}
+
+.glass-panel-light {
+  @include glass-card($glass-light-bg);
+  
+  &:hover {
+    background: $glass-light-hover;
+  }
+}
+
+.glass-title-glow {
+  background: linear-gradient(135deg, $text-dark 30%, $primary 70%, $primary-light 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  text-shadow: none;
+}
+
+.glass-accent-glow {
+  background: linear-gradient(135deg, $primary-light 0%, $accent 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  text-shadow: none;
+}
+
+.btn-glass {
+  background: rgba(0, 64, 128, 0.05);
+  backdrop-filter: blur(5px);
+  -webkit-backdrop-filter: blur(5px);
+  border: 1px solid rgba(0, 64, 128, 0.1);
+  color: $primary;
+  padding: 0.75rem 1.5rem;
+  border-radius: $border-radius-sm;
+  font-family: $font-sans;
+  font-weight: 600;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  transition: $transition-smooth;
+  
+  &:hover {
+    background: rgba(0, 64, 128, 0.08);
+    border-color: rgba(0, 64, 128, 0.2);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0, 40, 80, 0.06);
+    color: $primary-light;
+  }
+  
+  &:active {
+    transform: translateY(0);
+  }
+}
+
+.btn-glowing-primary {
+  background: linear-gradient(135deg, $accent 0%, #ff6d00 100%);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  color: #ffffff;
+  padding: 0.75rem 1.75rem;
+  border-radius: $border-radius-sm;
+  font-family: $font-sans;
+  font-weight: 600;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  box-shadow: 0 4px 15px rgba($accent, 0.35);
+  transition: $transition-spring;
+  
+  &:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 6px 20px rgba($accent, 0.45), 0 0 10px rgba($primary, 0.15);
+    border-color: rgba(255, 255, 255, 0.3);
+  }
+  
+  &:active {
+    transform: translateY(-1px);
+  }
+}
+
+.glow-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background-color: $accent;
+  box-shadow: 0 0 8px $accent;
+  display: inline-block;
+  
+  &.success {
+    background-color: $success;
+    box-shadow: 0 0 8px $success;
+  }
+  
+  &.warning {
+    background-color: $warning;
+    box-shadow: 0 0 8px $warning;
+  }
+}

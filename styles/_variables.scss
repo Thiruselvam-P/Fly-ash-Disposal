@@ -1,0 +1,46 @@
+// Traditional Premium Government Theme Variables (Prigine Light Theme)
+
+// Base Backgrounds
+$bg-deep: #f1f5f9;       // Light grey/blue background base
+$bg-card: #ffffff;       // Pure crisp white card backdrop
+$bg-nav: #0f2b5c;        // Nodal Navy Blue header background
+
+// Theme Accents
+$primary: #004080;       // Royal Blue (Government Authority)
+$primary-light: #1a5fb4; // Vibrant cobalt blue
+$accent: #e65100;        // Saffron/Orange (Nodal Accent - highly typical of Indian Gov portals)
+$accent-rgb: 230, 81, 0;
+$gold-accent: #d4af37;   // Gold/Amber (Premium Verification)
+
+// Neutral Colors
+$text-main: #1e293b;     // Dark slate text for high legibility
+$text-muted: #64748b;    // Slate grey for descriptions
+$text-dark: #0f172a;     // Deep slate text for headers
+
+// Status Indications
+$success: #2e7d32;       // Emerald Green (Approved / Completed)
+$warning: #e65100;       // Amber Orange (Pending Verification)
+$error: #c62828;         // Crimson Red (Rejected / Action Required)
+$info: #1a5fb4;          // Cobalt Blue Info
+
+// Light Glassmorphic System
+$glass-bg: rgba(255, 255, 255, 0.85);
+$glass-bg-hover: rgba(255, 255, 255, 0.95);
+$glass-light-bg: rgba(255, 255, 255, 0.7);
+$glass-light-hover: rgba(255, 255, 255, 0.85);
+$glass-border: rgba(0, 64, 128, 0.12);
+$glass-border-focus: rgba(0, 64, 128, 0.4);
+$glass-shadow: 0 8px 32px 0 rgba(0, 40, 80, 0.08);
+$blur-intensity: 12px;
+
+// Typography & Font families
+$font-sans: 'Outfit', 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+$font-mono: 'Fira Code', 'Courier New', monospace;
+
+// Layout Grid & Sizing
+$max-width: 1440px;
+$border-radius-sm: 8px;
+$border-radius-md: 16px;
+$border-radius-lg: 24px;
+$transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+$transition-spring: all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);

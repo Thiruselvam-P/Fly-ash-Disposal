@@ -1,0 +1,257 @@
+@import '../../../styles/variables';
+@import '../../../styles/mixins';
+@import '../../../styles/glass';
+
+.main-footer {
+  background: #060913;
+  border-top: 1px solid rgba($primary, 0.15);
+  color: $text-muted;
+  position: relative;
+  overflow: hidden;
+  
+  // Custom radial glow in the footer background
+  &::before {
+    content: '';
+    position: absolute;
+    bottom: -150px;
+    left: 5%;
+    width: 400px;
+    height: 400px;
+    background: radial-gradient(circle, rgba($accent, 0.04) 0%, transparent 70%);
+    filter: blur(50px);
+    pointer-events: none;
+  }
+}
+
+.footer-grid-container {
+  max-width: $max-width;
+  margin: 0 auto;
+  padding: 80px 24px 40px;
+  display: grid;
+  grid-template-columns: 2fr 1fr 1.5fr 1.5fr;
+  gap: 40px;
+
+  @include respond-to(laptop) {
+    grid-template-columns: 1fr 1fr;
+    padding: 60px 24px 30px;
+  }
+
+  @include respond-to(mobile) {
+    grid-template-columns: 1fr;
+    gap: 30px;
+    padding: 40px 16px 20px;
+  }
+}
+
+.footer-col {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+// Brand Info column
+.brand-info {
+  .org-desc {
+    font-size: 0.9rem;
+    line-height: 1.6;
+    color: rgba($text-muted, 0.85);
+  }
+}
+
+.footer-logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #ffffff;
+
+  svg {
+    width: 28px;
+    height: 28px;
+    color: $accent;
+  }
+
+  .logo-title {
+    font-size: 1.25rem;
+    font-weight: 800;
+    letter-spacing: 0.5px;
+  }
+}
+
+.ssl-shield {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba($success, 0.05);
+  border: 1px solid rgba($success, 0.15);
+  color: $success;
+  padding: 8px 12px;
+  border-radius: 6px;
+  width: fit-content;
+  font-size: 0.75rem;
+  font-weight: 600;
+
+  svg {
+    width: 14px;
+    height: 14px;
+  }
+}
+
+// Column headers
+.col-title {
+  font-size: 1rem;
+  font-weight: 700;
+  color: #ffffff;
+  position: relative;
+  padding-bottom: 8px;
+
+  &::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 30px;
+    height: 2px;
+    background: $accent;
+  }
+}
+
+// Links column
+.footer-links {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+
+  li {
+    a {
+      font-size: 0.9rem;
+      color: rgba($text-muted, 0.85);
+      
+      &:hover {
+        color: $accent;
+        padding-left: 5px;
+      }
+    }
+  }
+}
+
+// Contacts column
+.contact-item {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  font-size: 0.875rem;
+  line-height: 1.5;
+  color: rgba($text-muted, 0.9);
+
+  .contact-icon {
+    width: 18px;
+    height: 18px;
+    color: $accent;
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+}
+
+// Legal Compliance column
+.security-badges {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.badge-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  padding: 8px 12px;
+  border-radius: 8px;
+  
+  .badge-icon {
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    @include flex-center;
+    font-size: 0.85rem;
+    font-weight: bold;
+    
+    &.green {
+      background: rgba($success, 0.15);
+      color: $success;
+    }
+    
+    &.blue {
+      background: rgba($primary, 0.15);
+      color: $primary-light;
+    }
+  }
+
+  .badge-details {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .badge-name {
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: #ffffff;
+  }
+
+  .badge-sub {
+    font-size: 0.65rem;
+    color: $text-muted;
+  }
+}
+
+.compliance-note {
+  font-size: 0.75rem;
+  line-height: 1.5;
+  color: rgba($text-muted, 0.65);
+}
+
+// Bottom footer copyright
+.footer-bottom {
+  border-top: 1px solid rgba(255, 255, 255, 0.04);
+  padding: 24px 0;
+}
+
+.bottom-container {
+  max-width: $max-width;
+  margin: 0 auto;
+  padding: 0 24px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  @include respond-to(laptop) {
+    flex-direction: column;
+    gap: 12px;
+    text-align: center;
+  }
+
+  .copyrights {
+    font-size: 0.8rem;
+    color: rgba($text-muted, 0.75);
+  }
+}
+
+.bottom-links {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  font-size: 0.8rem;
+  
+  a {
+    color: rgba($text-muted, 0.75);
+    
+    &:hover {
+      color: #ffffff;
+    }
+  }
+
+  .divider {
+    color: rgba(255, 255, 255, 0.1);
+  }
+}

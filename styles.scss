@@ -1,0 +1,143 @@
+// System-wide Global Styles & Base Configs
+@import './styles/variables';
+@import './styles/mixins';
+@import './styles/glass';
+
+// Google Fonts Link equivalent inside CSS
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap');
+
+// Universal Reset
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html, body {
+  width: 100%;
+  min-height: 100vh;
+  font-family: $font-sans;
+  background-color: $bg-deep;
+  color: $text-main;
+  scroll-behavior: smooth;
+  @include custom-scrollbar;
+  overflow-x: hidden;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+  transition: $transition-smooth;
+}
+
+button, input, select, textarea {
+  font-family: inherit;
+}
+
+// Global Form Controls (SCSS modularly integrated)
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  margin-bottom: 1.25rem;
+  text-align: left;
+  
+  label {
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: $text-dark;
+    display: flex;
+    justify-content: space-between;
+    
+    .required-indicator {
+      color: $error;
+      margin-left: 2px;
+    }
+  }
+  
+  input, select, textarea {
+    @include glass-input;
+    background: #ffffff;
+    border: 1px solid rgba(0, 64, 128, 0.15);
+    color: $text-dark;
+    
+    &:focus {
+      background: #ffffff;
+      border-color: $primary-light;
+      box-shadow: 0 0 0 3px rgba($primary, 0.1);
+    }
+  }
+  
+  .error-message {
+    font-size: 0.75rem;
+    color: $error;
+    display: flex;
+    align-items: center;
+    gap: 0.25rem;
+    margin-top: 0.25rem;
+    animation: slideDown 0.2s ease-out forwards;
+  }
+}
+
+// Fade In Animation classes
+.fade-in {
+  animation: fadeIn 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.slide-up {
+  animation: slideUp 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-5px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+// Section backgrounds using soft grids and radial colors
+.grid-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-image: 
+    linear-gradient(rgba(0, 64, 128, 0.02) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0, 64, 128, 0.02) 1px, transparent 1px);
+  background-size: 50px 50px;
+  background-position: center top;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.radial-glow {
+  position: absolute;
+  width: 600px;
+  height: 600px;
+  background: radial-gradient(circle, rgba($primary-light, 0.06) 0%, transparent 70%);
+  filter: blur(80px);
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 0;
+}

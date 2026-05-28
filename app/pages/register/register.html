@@ -1,0 +1,339 @@
+<div class="register-root fade-in">
+  <div class="grid-overlay"></div>
+  <div class="radial-glow" style="top: -200px; right: 10%;"></div>
+
+  <div class="register-container">
+    <!-- Wizard Card Wrapper -->
+    <div class="wizard-card glass-panel">
+      
+      <!-- Wizard Header -->
+      <div class="wizard-header">
+        <h2 class="wizard-title">New Industry Allocation Application</h2>
+        <p class="wizard-desc">Fill out details below to register and register your fly ash procurement requirements.</p>
+      </div>
+
+      <!-- Step Progress Bar -->
+      <div class="step-progress-bar">
+        <div class="progress-line">
+          <div class="progress-line-fill" [style.width.%]="((currentStep - 1) / (totalSteps - 1)) * 100"></div>
+        </div>
+        <div class="steps-row">
+          <div class="step-node" [class.active]="currentStep >= 1" [class.completed]="currentStep > 1">
+            <span class="step-num">@if (currentStep > 1) { ✓ } @else { 1 }</span>
+            <span class="step-label">Applicant Info</span>
+          </div>
+          <div class="step-node" [class.active]="currentStep >= 2" [class.completed]="currentStep > 2">
+            <span class="step-num">@if (currentStep > 2) { ✓ } @else { 2 }</span>
+            <span class="step-label">Ash details</span>
+          </div>
+          <div class="step-node" [class.active]="currentStep >= 3" [class.completed]="currentStep > 3">
+            <span class="step-num">@if (currentStep > 3) { ✓ } @else { 3 }</span>
+            <span class="step-label">Documents</span>
+          </div>
+          <div class="step-node" [class.active]="currentStep >= 4" [class.completed]="currentStep > 4">
+            <span class="step-num">4</span>
+            <span class="step-label">Review & Submit</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Form Segment -->
+      <form [formGroup]="regForm" (submit)="onSubmit()" class="wizard-form-body">
+        
+        <!-- STEP 1: Applicant Details -->
+        @if (currentStep === 1) {
+          <div formGroupName="applicantDetails" class="step-content fade-in">
+            <h3 class="step-subheading">Step 1: Enter Applicant & Industry Details</h3>
+            <p class="step-description">Provide authorized industry registration parameters and nodal credentials.</p>
+
+            <div class="form-row-2">
+              <div class="form-group">
+                <label>Company / Industry Name <span class="required-indicator">*</span></label>
+                <input type="text" formControlName="companyName" placeholder="Enter Full Registered Entity Name">
+                @if (isFieldInvalid('applicantDetails', 'companyName')) {
+                  <span class="error-message">Company Name is required (Min 3 chars).</span>
+                }
+              </div>
+              <div class="form-group">
+                <label>Applicant (Nodal Officer) Name <span class="required-indicator">*</span></label>
+                <input type="text" formControlName="applicantName" placeholder="Enter Authorized Officer Name">
+                @if (isFieldInvalid('applicantDetails', 'applicantName')) {
+                  <span class="error-message">Applicant Name is required (Min 3 chars).</span>
+                }
+              </div>
+            </div>
+
+            <div class="form-row-2">
+              <div class="form-group">
+                <label>Official Email Address <span class="required-indicator">*</span></label>
+                <input type="email" formControlName="email" placeholder="nodal@firm.com">
+                @if (isFieldInvalid('applicantDetails', 'email')) {
+                  <span class="error-message">Please enter a valid official email address.</span>
+                }
+              </div>
+              <div class="form-group">
+                <label>Authorized Mobile Number <span class="required-indicator">*</span></label>
+                <input type="tel" formControlName="mobile" placeholder="e.g. 9876543210">
+                @if (isFieldInvalid('applicantDetails', 'mobile')) {
+                  <span class="error-message">Enter a valid 10-digit mobile number.</span>
+                }
+              </div>
+            </div>
+
+            <div class="form-row-2">
+              <div class="form-group password-group">
+                <label>Portal Account Password <span class="required-indicator">*</span></label>
+                <div class="password-input-wrapper">
+                  <input [type]="showPassword ? 'text' : 'password'" formControlName="password" placeholder="Min 8 characters">
+                  <button type="button" class="btn-reveal" (click)="togglePassword()">
+                    @if (showPassword) { 👁 } @else { 👁‍🗨 }
+                  </button>
+                </div>
+                @if (isFieldInvalid('applicantDetails', 'password')) {
+                  <span class="error-message">Password must be at least 8 characters long.</span>
+                }
+              </div>
+              <div class="form-group password-group">
+                <label>Confirm Account Password <span class="required-indicator">*</span></label>
+                <div class="password-input-wrapper">
+                  <input [type]="showConfirmPassword ? 'text' : 'password'" formControlName="confirmPassword" placeholder="Re-enter password">
+                  <button type="button" class="btn-reveal" (click)="toggleConfirmPassword()">
+                    @if (showConfirmPassword) { 👁 } @else { 👁‍🗨 }
+                  </button>
+                </div>
+                @if (applicantGroup.get('confirmPassword')?.touched && applicantGroup.hasError('passwordMismatch')) {
+                  <span class="error-message">Passwords do not match.</span>
+                }
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label>Registered Industry Address <span class="required-indicator">*</span></label>
+              <textarea rows="3" formControlName="address" placeholder="Enter complete billing/factory location details..."></textarea>
+              @if (isFieldInvalid('applicantDetails', 'address')) {
+                <span class="error-message">Complete registered address is required (Min 10 chars).</span>
+              }
+            </div>
+          </div>
+        }
+
+        <!-- STEP 2: Fly Ash Requirements -->
+        @if (currentStep === 2) {
+          <div formGroupName="ashDetails" class="step-content fade-in">
+            <h3 class="step-subheading">Step 2: Dry Fly Ash Requirement Details</h3>
+            <p class="step-description">Select thermal power stations and ash categories to dispatch proportional quotas.</p>
+
+            <div class="form-row-2">
+              <div class="form-group">
+                <label>Select Thermal Power Station <span class="required-indicator">*</span></label>
+                <select formControlName="station">
+                  <option value="" disabled selected>Choose Power Plant Location</option>
+                  @for (st of stations; track st) {
+                    <option [value]="st">{{ st }}</option>
+                  }
+                </select>
+                @if (isFieldInvalid('ashDetails', 'station')) {
+                  <span class="error-message">Selecting a Thermal Power Station is required.</span>
+                }
+              </div>
+              <div class="form-group">
+                <label>Target Allocation Quarter <span class="required-indicator">*</span></label>
+                <select formControlName="quarter">
+                  <option value="" disabled selected>Select Quarter Window</option>
+                  @for (q of quarters; track q) {
+                    <option [value]="q">{{ q }}</option>
+                  }
+                </select>
+                @if (isFieldInvalid('ashDetails', 'quarter')) {
+                  <span class="error-message">Allocation quarter selection is required.</span>
+                }
+              </div>
+            </div>
+
+            <div class="form-row-2">
+              <div class="form-group">
+                <label>Select Ash By-Product Category <span class="required-indicator">*</span></label>
+                <select formControlName="category">
+                  <option value="" disabled selected>Select Specific Ash Grade</option>
+                  @for (cat of categories; track cat) {
+                    <option [value]="cat">{{ cat }}</option>
+                  }
+                </select>
+                @if (isFieldInvalid('ashDetails', 'category')) {
+                  <span class="error-message">Selecting Ash Category is required.</span>
+                }
+              </div>
+              <div class="form-group">
+                <label>Required Quantity (Metric Tons) <span class="required-indicator">*</span></label>
+                <input type="number" formControlName="quantity" placeholder="e.g. 1500">
+                @if (isFieldInvalid('ashDetails', 'quantity')) {
+                  <span class="error-message">Required Quantity must be a positive integer.</span>
+                }
+              </div>
+            </div>
+
+            <!-- Staging Info Banner inside step 2 -->
+            <div class="warning-banner glass-panel-light">
+              <span class="banner-icon">⚠</span>
+              <div class="banner-body">
+                <span class="banner-lbl">Regulatory Compliance Warning</span>
+                <p class="banner-desc">Under MOEF directives, Fly Ash allocations are strictly vetted based on the industry category. MSME reservations are locked to MTPS/NCTPS quantities.</p>
+              </div>
+            </div>
+          </div>
+        }
+
+        <!-- STEP 3: Document Upload Grid -->
+        @if (currentStep === 3) {
+          <div formGroupName="documents" class="step-content fade-in">
+            <h3 class="step-subheading">Step 3: Upload Compliance Documentation</h3>
+            <p class="step-description">Upload high-resolution PDF copies. Missing mandatory certificates will block validation scrutiny.</p>
+
+            <div class="documents-upload-grid">
+              @for (doc of requiredDocs; track doc.fieldName) {
+                <app-doc-upload-card
+                  [label]="doc.label"
+                  [isRequired]="doc.required"
+                  [fieldName]="doc.fieldName"
+                  (fileSelected)="onFileUploaded($event)">
+                </app-doc-upload-card>
+              }
+            </div>
+          </div>
+        }
+
+        <!-- STEP 4: Review and Submit Summary -->
+        @if (currentStep === 4) {
+          <div class="step-content fade-in">
+            <h3 class="step-subheading">Step 4: Scrutiny Review & Submit</h3>
+            <p class="step-description">Verify all parameters carefully before sending your application for multi-level officer scrutiny.</p>
+
+            <div class="review-grid">
+              <!-- Grid Card 1: Nodal Officer details -->
+              <div class="review-card glass-panel-light">
+                <div class="review-card-header">
+                  <h4>Applicant & Entity Information</h4>
+                  <button type="button" class="btn-edit-link" (click)="currentStep = 1">Edit</button>
+                </div>
+                <div class="review-fields">
+                  <div class="r-row"><span class="r-lbl">Entity Name</span><span class="r-val">{{ regForm.value.applicantDetails.companyName }}</span></div>
+                  <div class="r-row"><span class="r-lbl">Nodal Officer</span><span class="r-val">{{ regForm.value.applicantDetails.applicantName }}</span></div>
+                  <div class="r-row"><span class="r-lbl">Official Email</span><span class="r-val">{{ regForm.value.applicantDetails.email }}</span></div>
+                  <div class="r-row"><span class="r-lbl">Mobile Number</span><span class="r-val">{{ regForm.value.applicantDetails.mobile }}</span></div>
+                  <div class="r-row"><span class="r-lbl">Corporate Address</span><span class="r-val">{{ regForm.value.applicantDetails.address }}</span></div>
+                </div>
+              </div>
+
+              <!-- Grid Card 2: Allocation volume details -->
+              <div class="review-card glass-panel-light">
+                <div class="review-card-header">
+                  <h4>Allocation Quota Requirements</h4>
+                  <button type="button" class="btn-edit-link" (click)="currentStep = 2">Edit</button>
+                </div>
+                <div class="review-fields">
+                  <div class="r-row"><span class="r-lbl">Thermal Station</span><span class="r-val">{{ regForm.value.ashDetails.station }}</span></div>
+                  <div class="r-row"><span class="r-lbl">Target Quarter</span><span class="r-val">{{ regForm.value.ashDetails.quarter }}</span></div>
+                  <div class="r-row"><span class="r-lbl">Ash Category</span><span class="r-val">{{ regForm.value.ashDetails.category }}</span></div>
+                  <div class="r-row"><span class="r-lbl">Volume (Metric Tons)</span><span class="r-val">{{ regForm.value.ashDetails.quantity }} MT</span></div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Documents Checklist Table -->
+            <div class="doc-checklist-card glass-panel-light">
+              <div class="checklist-header">
+                <h4>Scrutiny Document Vault Uploads Checklist</h4>
+                <button type="button" class="btn-edit-link" (click)="currentStep = 3">Modify Docs</button>
+              </div>
+              <div class="checklist-body">
+                <div class="checklist-table-wrapper">
+                  <table class="checklist-table">
+                    <thead>
+                      <tr>
+                        <th>Compliance Document</th>
+                        <th>Scrutiny Status</th>
+                        <th>Uploaded File Name</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      @for (doc of requiredDocs; track doc.fieldName) {
+                        <tr>
+                          <td>
+                            {{ doc.label }}
+                            @if (doc.required) { <span class="req">*</span> }
+                          </td>
+                          <td>
+                            @if (regForm.value.documents[doc.fieldName]) {
+                              <span class="status-pill ok">✓ Document Active</span>
+                            } @else if (doc.required) {
+                              <span class="status-pill block">✖ Upload Required</span>
+                            } @else {
+                              <span class="status-pill opt">Optional</span>
+                            }
+                          </td>
+                          <td class="file-cell">
+                            {{ regForm.value.documents[doc.fieldName]?.name || 'No file uploaded' }}
+                          </td>
+                        </tr>
+                      }
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+
+            <!-- Submit Declaration Checkbox -->
+            <div formGroupName="declaration" class="declaration-block glass-panel-light">
+              <label class="check-declaration-lbl">
+                <input type="checkbox" formControlName="accept" class="check-input">
+                <div class="checkbox-visual"></div>
+                <div class="declaration-text">
+                  I hereby solemnly declare that all particulars entered and uploads attached to this digital form are absolute, correct, and matching our real plant registries. I understand that any false documentation will immediately blacklist our plant from future allocations.
+                </div>
+              </label>
+              @if (isFieldInvalid('declaration', 'accept')) {
+                <span class="error-message d-err">You must accept the compliance declaration to submit.</span>
+              }
+            </div>
+          </div>
+        }
+
+        <!-- Wizard Navigation Row -->
+        <div class="wizard-footer-row">
+          @if (currentStep > 1) {
+            <button type="button" class="btn-glass prev-btn" (click)="prevStep()">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="nav-arrow">
+                <line x1="19" y1="12" x2="5" y2="12"></line>
+                <polyline points="12 19 5 12 12 5"></polyline>
+              </svg>
+              <span>Back Section</span>
+            </button>
+          } @else {
+            <div></div> <!-- Space filler -->
+          }
+
+          @if (currentStep < totalSteps) {
+            <button type="button" class="btn-glowing-primary next-btn" (click)="nextStep()">
+              <span>Next Step</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="nav-arrow">
+                <line x1="5" y1="12" x2="19" y2="12"></line>
+                <polyline points="12 5 19 12 12 19"></polyline>
+              </svg>
+            </button>
+          } @else {
+            <button type="submit" class="btn-glowing-primary submit-final-btn" [disabled]="regForm.invalid">
+              <span>Submit Secure Application</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="nav-arrow">
+                <polyline points="20 6 9 17 4 12"></polyline>
+              </svg>
+            </button>
+          }
+        </div>
+
+      </form>
+    </div>
+  </div>
+
+  <!-- Shared Custom Loading Spinner Overlay -->
+  <app-spinner [isLoading]="isLoading" [text]="loadingText"></app-spinner>
+</div>

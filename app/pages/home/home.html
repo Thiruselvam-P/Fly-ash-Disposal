@@ -1,0 +1,353 @@
+<div class="homepage-root fade-in">
+  <div class="grid-overlay"></div>
+  <div class="radial-glow" style="top: -100px; left: 10%;"></div>
+  <div class="radial-glow" style="top: 800px; right: 5%;"></div>
+
+  <!-- Hero Section -->
+  <section id="hero" class="hero-section">
+    <div class="hero-container">
+      <div class="hero-content">
+        <div class="gov-badge-row">
+          <span class="badge-pill">
+            <span class="pill-dot"></span>
+            TNPGCL Digital Enterprise Initiative
+          </span>
+        </div>
+        <h1 class="hero-title">
+          Integrated Fly Ash Disposal & <span class="accent-text">Allocation Portal</span>
+        </h1>
+        <p class="hero-subtitle">
+          A centralized digital platform for transparent fly ash allocation, multi-level scrutiny, secure document vault compliance, and real-time logistics tracking across Tamil Nadu State thermal power stations.
+        </p>
+        <div class="hero-ctas">
+          <button routerLink="/register" class="btn-glowing-primary">
+            <span>Register & Apply Now</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="cta-icon">
+              <line x1="5" y1="12" x2="19" y2="12"></line>
+              <polyline points="12 5 19 12 12 19"></polyline>
+            </svg>
+          </button>
+          <a href="#tracker" class="btn-glass secondary">
+            <span>Track Application</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="cta-icon">
+              <circle cx="11" cy="11" r="8"></circle>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            </svg>
+          </a>
+        </div>
+      </div>
+
+      <!-- Hero Graphics / Visual Card -->
+      <div class="hero-graphics">
+        <div class="portal-mockup-card glass-panel">
+          <div class="mockup-header">
+            <div class="traffic-dots">
+              <span></span><span></span><span></span>
+            </div>
+            <span class="mockup-title">Smart Allocation Dispatcher</span>
+            <span class="live-dot-indicator">
+              <span class="dot pulse"></span>
+              Live Database
+            </span>
+          </div>
+          <div class="mockup-body">
+            <!-- Simulated Allocation Card -->
+            <div class="data-row">
+              <span class="row-label">Latest Allocation</span>
+              <span class="row-value success">MTPS-I Q2 Approved</span>
+            </div>
+            <div class="data-divider"></div>
+            <div class="gauge-container">
+              <div class="gauge-details">
+                <span class="gauge-label">Total Fly Ash Allocation Speed</span>
+                <span class="gauge-num">87.5%</span>
+              </div>
+              <div class="gauge-track">
+                <div class="gauge-fill" style="width: 87.5%"></div>
+              </div>
+            </div>
+            <div class="data-divider"></div>
+            <!-- Small dashboard mock graph bars -->
+            <div class="graph-mock">
+              <span class="graph-title">Station Output Distribution</span>
+              <div class="bars-row">
+                <div class="bar-item"><div class="bar-height" style="height: 60%"></div><span class="bar-lbl">MTPS</span></div>
+                <div class="bar-item"><div class="bar-height" style="height: 85%"></div><span class="bar-lbl">NCTPS</span></div>
+                <div class="bar-item"><div class="bar-height" style="height: 40%"></div><span class="bar-lbl">TTPS</span></div>
+                <div class="bar-item"><div class="bar-height" style="height: 70%"></div><span class="bar-lbl">UDG</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Application Tracker Anchor Section -->
+  <section id="tracker" class="tracker-section">
+    <div class="section-container">
+      <div class="search-box-panel glass-panel">
+        <h2 class="search-title">Track Your Application Live</h2>
+        <p class="search-subtitle">Enter your 16-digit Application Reference ID (e.g. TN-ASH-2026-X) generated during registration to see immediate committee approvals and dispatch timeline.</p>
+        
+        <form (submit)="submitTracker($event)" class="search-form">
+          <div class="search-input-wrapper">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="search-field-icon">
+              <circle cx="11" cy="11" r="8"></circle>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            </svg>
+            <input 
+              type="text" 
+              placeholder="e.g. TN-ASH-2026-8947" 
+              class="search-input-field"
+              [value]="trackQuery"
+              (input)="onTrackInput($event)">
+          </div>
+          <button type="submit" class="btn-glowing-primary search-btn" [disabled]="isTracking">
+            @if (isTracking) {
+              <div class="mini-loader"></div>
+              <span>Searching...</span>
+            } @else {
+              <span>Fetch Status</span>
+            }
+          </button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- About Section -->
+  <section id="about" class="about-section">
+    <div class="section-container">
+      <div class="section-header">
+        <span class="section-badge">Nodal Overview</span>
+        <h2 class="section-main-title">About the Integrated Allocation System</h2>
+        <div class="title-underline"></div>
+        <p class="section-desc">
+          Under environmental mandates and the Ministry of Power guidelines, TNPGCL administers the allocation of dry fly ash to industries. This portal bridges thermal power production outputs with commercial utilization sectors, facilitating ecological integration, automated quota rationing, and queue management.
+        </p>
+      </div>
+
+      <div class="about-grid">
+        <div class="about-card glass-panel-light">
+          <div class="about-card-icon">⚡</div>
+          <h3>Centralized Hub</h3>
+          <p>Links Mettur (MTPS), North Chennai (NCTPS), Tuticorin (TTPS), and Udangudi stations under one digital umbrella, guaranteeing real-time inventory checks.</p>
+        </div>
+        <div class="about-card glass-panel-light">
+          <div class="about-card-icon">⚙</div>
+          <h3>MSME Protection Priority</h3>
+          <p>Implements strict state regulations allocating a minimum of 20% reserved capacity exclusively for local Brick Manufacturers and MSME units.</p>
+        </div>
+        <div class="about-card glass-panel-light">
+          <div class="about-card-icon">🍃</div>
+          <h3>Eco-Stewardship</h3>
+          <p>Drives massive carbon offset mandates through circular construction models, routing legacy pond ash to major highways and infrastructure projects.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Features Section -->
+  <section id="features" class="features-section">
+    <div class="section-container">
+      <div class="section-header">
+        <span class="section-badge">Architectural Advantages</span>
+        <h2 class="section-main-title">Platform Features</h2>
+        <div class="title-underline"></div>
+      </div>
+
+      <div class="features-grid">
+        @for (feat of features; track feat.title) {
+          <div class="feature-card glass-panel">
+            <div class="feature-icon-box">
+              @if (feat.icon === 'clipboard') {
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"></path>
+                  <rect x="8" y="2" width="8" height="4" rx="1" ry="1"></rect>
+                </svg>
+              } @else if (feat.icon === 'shield') {
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                </svg>
+              } @else if (feat.icon === 'cpu') {
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <rect x="4" y="4" width="16" height="16" rx="2" ry="2"></rect>
+                  <rect x="9" y="9" width="6" height="6"></rect>
+                  <line x1="9" y1="1" x2="9" y2="4"></line>
+                  <line x1="15" y1="1" x2="15" y2="4"></line>
+                  <line x1="9" y1="20" x2="9" y2="23"></line>
+                  <line x1="15" y1="20" x2="15" y2="23"></line>
+                  <line x1="20" y1="9" x2="23" y2="9"></line>
+                  <line x1="20" y1="15" x2="23" y2="15"></line>
+                  <line x1="1" y1="9" x2="4" y2="9"></line>
+                  <line x1="1" y1="15" x2="4" y2="15"></line>
+                </svg>
+              } @else if (feat.icon === 'bell') {
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path>
+                  <path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
+                </svg>
+              } @else if (feat.icon === 'upload') {
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                  <polyline points="17 8 12 3 7 8"></polyline>
+                  <line x1="12" y1="3" x2="12" y2="15"></line>
+                </svg>
+              } @else {
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <circle cx="12" cy="12" r="10"></circle>
+                  <line x1="2" y1="12" x2="22" y2="12"></line>
+                  <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
+                </svg>
+              }
+            </div>
+            <h3 class="feature-card-title">{{ feat.title }}</h3>
+            <p class="feature-card-desc">{{ feat.desc }}</p>
+          </div>
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- Workflow Section -->
+  <section id="workflow" class="workflow-section">
+    <div class="section-container">
+      <div class="section-header">
+        <span class="section-badge">Compliance Lifecycle</span>
+        <h2 class="section-main-title">End-To-End Allocation Workflow</h2>
+        <div class="title-underline"></div>
+        <p class="section-desc">Platform operations coordinate seamless state allocations using a secure, verified 5-stage protocol.</p>
+      </div>
+
+      <div class="workflow-timeline-wrapper">
+        <div class="timeline-line"></div>
+        <div class="timeline-row">
+          @for (step of workflowSteps; track step.step) {
+            <div class="timeline-node">
+              <div class="node-badge">{{ step.step }}</div>
+              <div class="node-card glass-panel">
+                <span class="node-officer">{{ step.officer }}</span>
+                <h3 class="node-title">{{ step.title }}</h3>
+                <p class="node-desc">{{ step.desc }}</p>
+              </div>
+            </div>
+          }
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Statistics Section -->
+  <section class="stats-section">
+    <div class="section-container">
+      <div class="stats-grid">
+        @for (stat of stats; track stat.label) {
+          <div class="stat-card glass-panel-light">
+            <h3 class="stat-value glass-accent-glow">{{ stat.value }}</h3>
+            <span class="stat-label">{{ stat.label }}</span>
+            <span class="stat-sub">{{ stat.sub }}</span>
+          </div>
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact Section -->
+  <section id="contact" class="contact-section">
+    <div class="section-container">
+      <div class="section-header">
+        <span class="section-badge">Nodal Support</span>
+        <h2 class="section-main-title">Contact Portal Administration</h2>
+        <div class="title-underline"></div>
+      </div>
+
+      <div class="contact-card-wrapper glass-panel">
+        <div class="contact-grid">
+          <div class="contact-form-side">
+            <h3 class="side-title">Submit Nodal Inquiry</h3>
+            <form class="nodal-inquiry-form" (submit)="$event.preventDefault(); toastService.showSuccess('Inquiry registered! Nodal officer will contact you within 24 hours.')">
+              <div class="form-group">
+                <label>Company / Firm Name <span class="required-indicator">*</span></label>
+                <input type="text" placeholder="Enter Registered Entity Name" required>
+              </div>
+              <div class="form-group">
+                <label>Email ID <span class="required-indicator">*</span></label>
+                <input type="email" placeholder="nodal@firm.com" required>
+              </div>
+              <div class="form-group">
+                <label>Detailed Request / Message <span class="required-indicator">*</span></label>
+                <textarea rows="4" placeholder="Mention specific requirements or grievance details..." required></textarea>
+              </div>
+              <button type="submit" class="btn-glowing-primary submit-inquiry-btn">Submit Technical Ticket</button>
+            </form>
+          </div>
+
+          <div class="contact-info-side">
+            <h3 class="side-title">Authorized Helplines</h3>
+            <p class="side-desc">For legal documentation, MSME verification exceptions, and allocation appeals, contact the state authority.</p>
+            <div class="contacts-list">
+              <div class="info-block">
+                <span class="block-lbl">Direct Contact Office</span>
+                <span class="block-val">TNPGCL HQ, 144 Anna Salai, Chennai 600002</span>
+              </div>
+              <div class="info-block">
+                <span class="block-lbl">Administrative Email</span>
+                <span class="block-val">support.flyash&#64;tnpgcl.org.in</span>
+              </div>
+              <div class="info-block">
+                <span class="block-lbl">Staging Helpline</span>
+                <span class="block-val">044-2852-0131</span>
+              </div>
+              <div class="info-block">
+                <span class="block-lbl">Timing</span>
+                <span class="block-val">Mon - Fri: 10:00 AM - 5:45 PM</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Tracker Result Modal -->
+  @if (trackingResult) {
+    <div class="modal-backdrop fade-in" (click)="closeTrackerModal()">
+      <div class="modal-card glass-panel slide-up" (click)="$event.stopPropagation()">
+        <div class="modal-header">
+          <div class="modal-header-details">
+            <span class="modal-app-id">{{ trackingResult.appId }}</span>
+            <h3 class="modal-title">Lifecycle Verification Tracker</h3>
+          </div>
+          <button class="modal-close" (click)="closeTrackerModal()">✕</button>
+        </div>
+        <div class="modal-body">
+          <div class="meta-grid">
+            <div class="meta-item"><span class="m-lbl">Company Name</span><span class="m-val">{{ trackingResult.companyName }}</span></div>
+            <div class="meta-item"><span class="m-lbl">Source Station</span><span class="m-val">{{ trackingResult.station }}</span></div>
+            <div class="meta-item"><span class="m-lbl">Ash Category</span><span class="m-val">{{ trackingResult.category }}</span></div>
+            <div class="meta-item"><span class="m-lbl">Allocated Volume</span><span class="m-val">{{ trackingResult.quantity }}</span></div>
+          </div>
+          
+          <div class="tracker-timeline">
+            <h4 class="timeline-header">Application Milestone Progress</h4>
+            <div class="modal-timeline-nodes">
+              @for (item of trackingResult.timeline; track item.title; let idx = $index) {
+                <div class="modal-node {{ item.status }}">
+                  <div class="node-indicator-dot">
+                    @if (item.status === 'completed') { ✓ }
+                    @if (item.status === 'active') { ● }
+                  </div>
+                  <div class="node-info">
+                    <span class="node-name">{{ item.title }}</span>
+                    <span class="node-date">{{ item.date }}</span>
+                  </div>
+                </div>
+              }
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  }
+</div>

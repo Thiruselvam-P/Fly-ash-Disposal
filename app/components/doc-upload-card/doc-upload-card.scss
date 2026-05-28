@@ -1,0 +1,272 @@
+@import '../../../styles/variables';
+@import '../../../styles/mixins';
+@import '../../../styles/glass';
+
+.upload-card {
+  @include glass-card($glass-light-bg);
+  border: 1px dashed $glass-border;
+  border-radius: $border-radius-sm;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  position: relative;
+  transition: $transition-smooth;
+
+  &:hover {
+    border-color: rgba($accent, 0.4);
+    background: rgba(255, 255, 255, 0.05);
+  }
+
+  &.drag-active {
+    border-color: $accent;
+    background: rgba($accent, 0.08);
+    transform: scale(1.02);
+    box-shadow: 0 0 20px rgba($accent, 0.15);
+  }
+
+  &.uploaded {
+    border: 1px solid rgba($success, 0.3);
+    background: rgba($success, 0.02);
+
+    &:hover {
+      border-color: rgba($success, 0.5);
+      box-shadow: 0 0 15px rgba($success, 0.1);
+    }
+  }
+
+  &.has-error {
+    border-color: rgba($error, 0.5);
+    background: rgba($error, 0.02);
+  }
+}
+
+.card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.card-label {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  
+  .req-indicator {
+    color: $error;
+  }
+}
+
+.upload-zone {
+  min-height: 100px;
+  @include flex-center;
+  position: relative;
+}
+
+.hidden-file-input {
+  display: none;
+}
+
+.drop-zone-label {
+  width: 100%;
+  height: 100%;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 12px;
+}
+
+.zone-icon-wrapper {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.03);
+  @include flex-center;
+  color: $text-muted;
+  transition: $transition-smooth;
+
+  .upload-icon {
+    width: 20px;
+    height: 20px;
+  }
+}
+
+.drop-zone-label:hover {
+  .zone-icon-wrapper {
+    background: rgba($accent, 0.1);
+    color: $accent;
+    transform: translateY(-2px);
+  }
+}
+
+.drop-text-primary {
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: $text-main;
+  
+  .browse-link {
+    color: $accent;
+    text-decoration: underline;
+    font-weight: 600;
+  }
+}
+
+.drop-text-sub {
+  font-size: 0.7rem;
+  color: rgba($text-muted, 0.6);
+}
+
+// Uploading State
+.uploading-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  padding: 12px;
+}
+
+.progress-ring-mini {
+  width: 20px;
+  height: 20px;
+  border: 2px solid rgba(255, 255, 255, 0.1);
+  border-top: 2px solid $accent;
+  border-radius: 50%;
+  animation: rotateRing 0.8s linear infinite;
+}
+
+.uploading-text {
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: $text-muted;
+}
+
+.progress-bar-container {
+  width: 100%;
+  height: 4px;
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 2px;
+  overflow: hidden;
+}
+
+.progress-bar {
+  height: 100%;
+  background: linear-gradient(90deg, $primary-light, $accent);
+  transition: width 0.1s ease;
+}
+
+// Uploaded State
+.uploaded-state {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  background: rgba(0, 0, 0, 0.2);
+  border-radius: 6px;
+  padding: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.02);
+}
+
+.file-icon-wrapper {
+  flex-shrink: 0;
+  width: 32px;
+  height: 32px;
+  border-radius: 6px;
+  background: rgba($success, 0.1);
+  color: $success;
+  @include flex-center;
+
+  .pdf-icon {
+    width: 18px;
+    height: 18px;
+  }
+}
+
+.file-details {
+  flex-grow: 1;
+  min-width: 0; // Allows text overflow ellipsis to function inside flexbox
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  
+  .file-name {
+    font-size: 0.8rem;
+    font-weight: 500;
+    color: #ffffff;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .file-size {
+    font-size: 0.7rem;
+    color: rgba($text-muted, 0.65);
+  }
+}
+
+.file-actions {
+  display: flex;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.btn-action {
+  width: 28px;
+  height: 28px;
+  border-radius: 6px;
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  background: rgba(255, 255, 255, 0.02);
+  color: $text-muted;
+  @include flex-center;
+  cursor: pointer;
+  transition: $transition-smooth;
+
+  svg {
+    width: 14px;
+    height: 14px;
+  }
+
+  &:hover {
+    color: #ffffff;
+    background: rgba(255, 255, 255, 0.05);
+  }
+
+  &.preview:hover {
+    color: $accent;
+    border-color: rgba($accent, 0.3);
+    background: rgba($accent, 0.05);
+  }
+
+  &.delete:hover {
+    color: $error;
+    border-color: rgba($error, 0.3);
+    background: rgba($error, 0.05);
+  }
+}
+
+// Errors
+.upload-error {
+  font-size: 0.7rem;
+  font-weight: 500;
+  color: $error;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  animation: slideDown 0.2s ease-out forwards;
+
+  .err-icon {
+    width: 14px;
+    height: 14px;
+    flex-shrink: 0;
+  }
+}
+
+@keyframes rotateRing {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}

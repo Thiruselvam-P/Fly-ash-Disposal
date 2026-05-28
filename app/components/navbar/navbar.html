@@ -1,0 +1,71 @@
+<header class="main-header" [class.header-scrolled]="isScrolled">
+  <div class="header-container">
+    <!-- Brand / Logo Section -->
+    <a routerLink="/" class="brand-logo" (click)="scrollToSection('hero')">
+      <div class="logo-graphic">
+        <!-- Modern industrial shield SVG representing government authority and industry -->
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+          <path d="M12 8v8"></path>
+          <path d="M9 11h6"></path>
+        </svg>
+        <div class="pulse-ring"></div>
+      </div>
+      <div class="brand-text">
+        <span class="gov-label">GOVT OF TAMIL NADU</span>
+        <span class="org-name">TNPGCL / TNEB</span>
+        <span class="portal-tag">Integrated Fly Ash Portal</span>
+      </div>
+    </a>
+
+    <!-- Desktop Navigation -->
+    <nav class="desktop-nav">
+      <a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}" class="nav-item" (click)="scrollToSection('hero')">Home</a>
+      <a routerLink="/" class="nav-item" (click)="scrollToSection('about')">About</a>
+      <a routerLink="/" class="nav-item" (click)="scrollToSection('features')">Features</a>
+      <a routerLink="/" class="nav-item" (click)="scrollToSection('workflow')">Workflow</a>
+      <a routerLink="/" class="nav-item" (click)="scrollToSection('contact')">Contact</a>
+    </nav>
+
+    <!-- Header Actions -->
+    <div class="header-actions">
+      <button class="btn-login" (click)="triggerLogin()">
+        <svg class="action-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"></path>
+          <polyline points="10 17 15 12 10 7"></polyline>
+          <line x1="15" y1="12" x2="3" y2="12"></line>
+        </svg>
+        <span>Portal Login</span>
+      </button>
+      <button routerLink="/register" class="btn-register-cta">
+        <span>Apply / Register</span>
+        <svg class="action-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <line x1="12" y1="5" x2="12" y2="19"></line>
+          <line x1="5" y1="12" x2="19" y2="12"></line>
+        </svg>
+      </button>
+    </div>
+
+    <!-- Mobile Hamburger Menu Button -->
+    <button class="mobile-toggle" (click)="toggleMobileMenu()" [class.open]="isMobileMenuOpen" aria-label="Toggle Menu">
+      <span class="bar"></span>
+      <span class="bar"></span>
+      <span class="bar"></span>
+    </button>
+  </div>
+
+  <!-- Mobile Dropdown Navigation -->
+  <div class="mobile-dropdown" [class.mobile-menu-active]="isMobileMenuOpen">
+    <div class="mobile-menu-inner">
+      <a routerLink="/" class="mobile-nav-item" (click)="scrollToSection('hero')">Home</a>
+      <a routerLink="/" class="mobile-nav-item" (click)="scrollToSection('about')">About</a>
+      <a routerLink="/" class="mobile-nav-item" (click)="scrollToSection('features')">Features</a>
+      <a routerLink="/" class="mobile-nav-item" (click)="scrollToSection('workflow')">Workflow</a>
+      <a routerLink="/" class="mobile-nav-item" (click)="scrollToSection('contact')">Contact</a>
+      <div class="mobile-menu-actions">
+        <button class="btn-mobile-login" (click)="triggerLogin()">Portal Login</button>
+        <button routerLink="/register" class="btn-mobile-register" (click)="isMobileMenuOpen = false">Apply & Register Now</button>
+      </div>
+    </div>
+  </div>
+</header>
